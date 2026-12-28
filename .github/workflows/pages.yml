@@ -22,6 +22,7 @@ jobs:
     outputs:
       city: ${{ steps.city.outcome }}
       people: ${{ steps.people.outcome }}
+      places: ${{ steps.places.outcome }}
       pages: ${{ steps.pages.outputs.on }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -37,15 +38,21 @@ jobs:
         id: people
         continue-on-error: true
         run: python scripts/update_population.py
+      - name: Places
+        id: places
+        continue-on-error: true
+        run: python scripts/update_places.py
       - name: Save changes
         env:
           CITY: ${{ steps.city.outputs.changed }}
           PEOPLE: ${{ steps.people.outputs.changed }}
+          PLACES: ${{ steps.places.outputs.changed }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$CITY" = true ]; then git add site/live.json; fi
           if [ "$PEOPLE" = true ]; then git add site/population.json; fi
+          if [ "$PLACES" = true ]; then git add site/places.json; fi
           if git diff --cached --quiet; then echo "Nothing new."; else git commit -m "Update city data" && git push; fi
       - name: Is GitHub Pages turned on?
         id: pages
@@ -73,9 +80,9 @@ jobs:
 
   report:
     needs: update
-    if: needs.update.outputs.city == 'failure' || needs.update.outputs.people == 'failure'
+    if: needs.update.outputs.city == 'failure' || needs.update.outputs.people == 'failure' || needs.update.outputs.places == 'failure'
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "::error::Some data could not be refreshed, so the last good copy was kept. City: ${{ needs.update.outputs.city }}. Population: ${{ needs.update.outputs.people }}. See docs/1_GitHub_Pages.md."
+          echo "::error::Some data could not be refreshed, so the last good copy was kept. City: ${{ needs.update.outputs.city }}. Population: ${{ needs.update.outputs.people }}. Places: ${{ needs.update.outputs.places }}. See docs/1_GitHub_Pages.md."
           exit 1

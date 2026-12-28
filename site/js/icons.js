@@ -26,6 +26,7 @@ function story(g,kind,x,y,s,hot){
   g.restore()
 }
 
+import { KIND } from './styles.js';
 const FLAT = { fire: ['#ff3b30', 'flame'], police: ['#2f5fd0', 'shield'], ems: ['#12805c', 'cross'], lib: ['#a0621c', 'book'], wat: ['#0f77bd', 'drop'] }, ROLE = { dc: ['DC', '#1c1c1e'], fp: ['FP', '#c2560c'], co: ['CMD', '#8a1f1f'], pe: ['ED', '#0b7a70'], tr: ['TR', '#6b5a2e'] };
 function glyph(g, n) {
   g.beginPath();
@@ -38,8 +39,19 @@ function glyph(g, n) {
   if (n == 'star') for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 4 : 9.5; g.lineTo(r * Math.cos(a), r * Math.sin(a)); }
   if (n == 'flag') { g.rect(-6, -9, 2.4, 18); g.moveTo(-3.6, -9); g.lineTo(8, -5); g.lineTo(-3.6, -.5); }
   if (n == 'school') { g.moveTo(0, -8); g.lineTo(10, -3); g.lineTo(0, 2); g.lineTo(-10, -3); g.closePath(); g.rect(-5, 2, 10, 5); }
+  if (n == 'train') { g.roundRect(-6, -8.5, 12, 14, 3); g.moveTo(-5, 6.5); g.lineTo(-7.5, 9.5); g.lineTo(-4.5, 9.5); g.lineTo(-2.5, 6.5); g.moveTo(5, 6.5); g.lineTo(7.5, 9.5); g.lineTo(4.5, 9.5); g.lineTo(2.5, 6.5); g.rect(4, -5.5, -8, 5); }
+  if (n == 'bus') { g.roundRect(-8.5, -7, 17, 12, 2.5); g.rect(6.5, -4.6, -13, 4.4); g.rect(-6.5, 5, 3.4, 3.4); g.rect(3.1, 5, 3.4, 3.4); }
+  if (n == 'bin') { g.rect(-8, -7.5, 16, 2.8); g.rect(-2.8, -9.6, 5.6, 2.2); g.moveTo(-6.4, -3.4); g.lineTo(6.4, -3.4); g.lineTo(5.2, 9); g.lineTo(-5.2, 9); }
+  if (n == 'wrench') { g.moveTo(-8.6, 6); g.lineTo(1, -3.6); g.arc(4, -5, 4.6, 2.7, 5.1); g.lineTo(3.4, -5.6); g.lineTo(5.2, -3.6); g.lineTo(8.8, -5.6); g.arc(4, -5, 4.6, 0, 1.6); g.lineTo(-6, 8.6); }
+  if (n == 'anchor') { g.rect(-1.4, -5, 2.8, 13); g.rect(-5, -4, 10, 2.4); g.moveTo(2.2, -7.4); g.arc(0, -7.4, 2.2, 0, 7); g.moveTo(-8.6, 2); g.quadraticCurveTo(-7, 9.4, 0, 9.6); g.quadraticCurveTo(7, 9.4, 8.6, 2); g.lineTo(5.6, 3.6); g.quadraticCurveTo(4, 6.8, 0, 6.9); g.quadraticCurveTo(-4, 6.8, -5.6, 3.6); }
+  if (n == 'bed') { g.rect(-9, -7, 2.6, 14); g.rect(-6.4, 1, 15.4, 3.2); g.rect(6.6, 4, 2.4, 3); g.moveTo(-1.6, -2.2); g.arc(-3.6, -2.2, 2.2, 0, 7); g.roundRect(-.6, -3.6, 9.6, 4, 1.6); }
+  if (n == 'blocks') { g.rect(-8.4, .4, 7.8, 7.8); g.rect(.6, .4, 7.8, 7.8); g.rect(-3.9, -8.6, 7.8, 7.8); }
+  if (n == 'people') { for (const [x, y, r] of [[0, -5, 3], [-6.4, -3, 2.3], [6.4, -3, 2.3]]) { g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); } g.moveTo(-4.4, 8); g.quadraticCurveTo(-4.4, -.8, 0, -.8); g.quadraticCurveTo(4.4, -.8, 4.4, 8); g.closePath(); g.moveTo(-9.6, 7); g.quadraticCurveTo(-9.6, .4, -5.2, .6); g.lineTo(-5.6, 7); g.closePath(); g.moveTo(9.6, 7); g.quadraticCurveTo(9.6, .4, 5.2, .6); g.lineTo(5.6, 7); }
+  if (n == 'bowl') { g.ellipse(0, 0, 9.4, 6.6, 0, 0, 7); g.closePath(); g.ellipse(0, 0, 5.4, 3.2, 0, 7, 0, true); }
+  if (n == 'bag') { g.roundRect(-7.4, -3.6, 14.8, 12.2, 1.6); g.moveTo(-4.4, -3.6); g.quadraticCurveTo(-4, -9.6, 0, -9.6); g.quadraticCurveTo(4, -9.6, 4.4, -3.6); g.lineTo(2.4, -3.6); g.quadraticCurveTo(2.2, -7.4, 0, -7.4); g.quadraticCurveTo(-2.2, -7.4, -2.4, -3.6); }
+  if (n == 'arch') { g.moveTo(-7.4, 8.6); g.lineTo(-7.4, -1); g.quadraticCurveTo(-6.6, -6.4, 0, -9.8); g.quadraticCurveTo(6.6, -6.4, 7.4, -1); g.lineTo(7.4, 8.6); g.lineTo(2.6, 8.6); g.lineTo(2.6, 3.4); g.quadraticCurveTo(2.4, .8, 0, -.4); g.quadraticCurveTo(-2.4, .8, -2.6, 3.4); g.lineTo(-2.6, 8.6); }
   if (n == 'dot') g.arc(0, 0, 4, 0, 7);
-  g.closePath(); g.fill();
+  g.closePath(); g.fill(['train', 'bus', 'bowl', 'bag', 'arch'].includes(n) ? 'evenodd' : 'nonzero');
 }
 export const SYMBOLS = { dot: 'Dot', h: 'Hospital', cross: 'Cross', school: 'School', star: 'Star', flag: 'Flag', shield: 'Shield', flame: 'Flame', drop: 'Drop' };
 /* a coloured marker with a white symbol, for Depth, Modern and any layer you add */
@@ -52,6 +64,7 @@ export function marker(g, m, name, colour, x, y, s, hot) {
   g.fillStyle = '#fff'; g.scale(1.15, 1.15); glyph(g, name); g.restore();
 }
 export function icon(g, m, kind, x, y, s, hot) {
+  if (KIND[kind]) return marker(g, m, KIND[kind].g, KIND[kind].c, x, y, s * .92, hot);
   if (m.id == 'story') return story(g, kind, x, y, s, hot);
   if (FLAT[kind]) return marker(g, m, FLAT[kind][1], kind == 'fire' ? m.fire : FLAT[kind][0], x, y, s, hot);
   const [t, c] = ROLE[kind]; g.save(); g.translate(x, y); g.scale(s, s); g.font = `700 14px ${m.body}`; const w = Math.max(26, g.measureText(t).width + 10);

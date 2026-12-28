@@ -1,0 +1,233 @@
+kind,name,address,longitude,latitude,source
+arena,Albion Arena,1501 Albion Rd,-79.58281,43.73965,Toronto address points
+arena,Angela James Arena,165 Grenoble Dr,-79.32760,43.71321,Toronto address points
+arena,Baycrest Arena,160 Neptune Dr,-79.44313,43.72891,Toronto address points
+arena,Bayview Arena,3230 Bayview Ave,-79.39373,43.78794,Toronto address points
+arena,Buckingham Arena,57 Carl Hall Rd,-79.47575,43.74543,Toronto address points
+arena,Centennial Park Arena,156 Centennial Park Rd,-79.58585,43.65615,Toronto address points
+arena,Central Arena,50 Montgomery Rd,-79.52005,43.64845,Toronto address points
+arena,Chris Tonks Arena,2801 Eglinton Ave W,-79.47887,43.68771,Toronto address points
+arena,Don Mills Civitan Arena,1030 Don Mills Rd,-79.34374,43.73302,Toronto address points
+arena,Downsview Arena,1633 Wilson Ave,-79.51276,43.71928,Toronto address points
+arena,East York Memorial Arena,888 Cosburn Ave,-79.31529,43.69742,Toronto address points
+arena,Esther Shiner Stadium,5720 Bathurst St,-79.44677,43.77596,Toronto address points
+arena,Fenside Arena,30 Slidell Cres,-79.32695,43.76437,Toronto address points
+arena,George Bell Arena,215 Ryding Ave,-79.47753,43.66861,Toronto address points
+arena,Habitant Arena,3383 Weston Rd,-79.54024,43.74702,Toronto address points
+arena,John Booth Memorial Arena,230 Gosford Blvd,-79.52419,43.76970,Toronto address points
+arena,Lambton Arena,4100 Dundas St W,-79.50601,43.66497,Toronto address points
+arena,Lamport Stadium,1155 King St W,-79.42258,43.63911,Toronto address points
+arena,Larry Grossman Forest Hill Memorial Arena,340 Chaplin Cres,-79.42054,43.70425,Toronto address points
+arena,Leaside Memorial Community Gardens,1073 Millwood Rd,-79.36081,43.70187,Toronto address points
+arena,McCormick Arena,179 Brock Ave,-79.43418,43.64721,Toronto address points
+arena,Mimico Arena,31 Drummond St,-79.49883,43.61239,Toronto address points
+arena,Moss Park Arena,140 Sherbourne St,-79.37028,43.65504,Toronto address points
+arena,Phil White Arena,443 Arlington Ave,-79.43160,43.69133,Toronto address points
+arena,Pine Point Arena,15 Grierson Rd,-79.54278,43.71283,Toronto address points
+arena,Rob Ford Stadium,56 Centennial Park Rd,-79.58514,43.65353,Toronto address points
+arena,Scarborough Arena Gardens and Birchmount Stadium,75 Birchmount Rd,-79.26196,43.69468,Toronto address points
+arena,Victoria Village Arena,190 Bermondsey Rd,-79.31579,43.72309,Toronto address points
+arena,Weston Lions Arena,2125 Lawrence Ave W,-79.51811,43.69859,Toronto address points
+arena,York Lions Stadium,230 Ian Macdonald Blvd,-79.50736,43.77543,Toronto address points
+arena,York Mills Arena,2539 Bayview Ave,-79.38351,43.74760,Toronto address points
+arena,York Stadium,2 Avon Ave,-79.47938,43.68167,Toronto address points
+arena,York University Ice Arena,281 Ian Macdonald Blvd,-79.51195,43.77515,Toronto address points
+hub,Billy Bishop Toronto City Airport,4 Eireann Quay,-79.39748,43.63393,Toronto address points
+hub,Jack Layton Ferry Terminal,9 Queens Quay W,-79.37699,43.64114,Toronto address points
+hub,Union Station,65 Front St W,-79.38060,43.64530,Toronto address points
+hub,Union Station Bus Terminal,81 Bay St,-79.37807,43.64423,Toronto address points
+mall,Agincourt Mall,3850 Sheppard Ave E,-79.29225,43.78393,Toronto address points
+mall,Albion Centre,1530 Albion Rd,-79.58460,43.74176,Toronto address points
+mall,Bayview Village,2901 Bayview Ave,-79.38849,43.76920,Toronto address points
+mall,Bridlewood Mall,2900 Warden Ave,-79.31837,43.79856,Toronto address points
+mall,CF Fairview Mall,1800 Sheppard Ave E,-79.34449,43.77774,Toronto address points
+mall,CF Sherway Gardens,25 The West Mall,-79.55721,43.61195,Toronto address points
+mall,CF Shops at Don Mills,1090 Don Mills Rd,-79.34416,43.73633,Toronto address points
+mall,CF Toronto Eaton Centre,220 Yonge St,-79.38011,43.65368,Toronto address points
+mall,Cedarbrae Mall,3495 Lawrence Ave E,-79.22791,43.75767,Toronto address points
+mall,Centerpoint Mall,6464 Yonge St,-79.42238,43.79585,Toronto address points
+mall,Cloverdale Mall,250 The East Mall,-79.55447,43.63242,Toronto address points
+mall,Dufferin Mall,900 Dufferin St,-79.43557,43.65622,Toronto address points
+mall,East York Town Centre,45 Overlea Blvd,-79.34602,43.70579,Toronto address points
+mall,Eglinton Square,1 Eglinton Sq,-79.30083,43.72301,Toronto address points
+mall,Jane Finch Mall,1911 Finch Ave W,-79.51718,43.75706,Toronto address points
+mall,Malvern Town Centre,31 Tapscott Rd,-79.22147,43.80551,Toronto address points
+mall,Parkway Mall,85 Ellesmere Rd,-79.31241,43.75710,Toronto address points
+mall,Scarborough Town Centre,300 Borough Dr,-79.25802,43.77628,Toronto address points
+mall,Shoppers World Danforth,3003 Danforth Ave,-79.29045,43.68939,Toronto address points
+mall,Yonge Eglinton Centre,2300 Yonge St,-79.39857,43.70687,Toronto address points
+mall,Yorkdale Shopping Centre,3401 Dufferin St,-79.45187,43.72573,Toronto address points
+sta,Aga Khan Park & Museum Station,Line 5,-79.33269,43.72242,TTC schedule data
+sta,Albion Station,Line 6,-79.58918,43.74117,TTC schedule data
+sta,Avenue Station,Line 5,-79.40890,43.70481,TTC schedule data
+sta,Bathurst Station,Line 2,-79.41144,43.66580,TTC schedule data
+sta,Bay Station,Line 2,-79.39094,43.67000,TTC schedule data
+sta,Bayview Station,Line 4,-79.38672,43.76691,TTC schedule data
+sta,Bessarion Station,Line 4,-79.37633,43.76925,TTC schedule data
+sta,Birchmount Station,Line 5,-79.27705,43.73018,TTC schedule data
+sta,Bloor Station,Line 1,-79.38565,43.67055,TTC schedule data
+sta,Broadview Station,Line 2,-79.35884,43.67670,TTC schedule data
+sta,Caledonia Station,Line 5,-79.46539,43.69235,TTC schedule data
+sta,Castle Frank Station,Line 2,-79.36894,43.67380,TTC schedule data
+sta,Cedarvale Station,Line 1 and 5,-79.43625,43.69948,TTC schedule data
+sta,Chaplin Station,Line 5,-79.41740,43.70296,TTC schedule data
+sta,Chester Station,Line 2,-79.35252,43.67830,TTC schedule data
+sta,Christie Station,Line 2,-79.41814,43.66430,TTC schedule data
+sta,College Station,Line 1,-79.38289,43.66080,TTC schedule data
+sta,Coxwell Station,Line 2,-79.32284,43.68440,TTC schedule data
+sta,Davisville Station,Line 1,-79.39709,43.69765,TTC schedule data
+sta,Don Mills Station,Line 4,-79.34639,43.77540,TTC schedule data
+sta,Don Valley Station,Line 5,-79.33918,43.72001,TTC schedule data
+sta,Donlands Station,Line 2,-79.33834,43.68105,TTC schedule data
+sta,Downsview Park Station,Line 1,-79.47869,43.75331,TTC schedule data
+sta,Driftwood Station,Line 6,-79.51335,43.75807,TTC schedule data
+sta,Dufferin Station,Line 2,-79.43479,43.66070,TTC schedule data
+sta,Duncanwoods Station,Line 6,-79.55755,43.74883,TTC schedule data
+sta,Dundas West Station,Line 2,-79.45194,43.65730,TTC schedule data
+sta,Dupont Station,Line 1,-79.40689,43.67435,TTC schedule data
+sta,Eglinton Station,Line 1 and 5,-79.39881,43.70602,TTC schedule data
+sta,Emery Station,Line 6,-79.54239,43.75208,TTC schedule data
+sta,Fairbank Station,Line 5,-79.44944,43.69577,TTC schedule data
+sta,Finch Station,Line 1,-79.41549,43.78050,TTC schedule data
+sta,Finch West Station,Line 1 and 6,-79.49093,43.76405,TTC schedule data
+sta,Forest Hill Station,Line 5,-79.42530,43.70120,TTC schedule data
+sta,Glencairn Station,Line 1,-79.44054,43.70860,TTC schedule data
+sta,Golden Mile Station,Line 5,-79.28763,43.72787,TTC schedule data
+sta,Greenwood Station,Line 2,-79.33084,43.68270,TTC schedule data
+sta,Hakimi Lebovic Station,Line 5,-79.29155,43.72700,TTC schedule data
+sta,High Park Station,Line 2,-79.46784,43.65370,TTC schedule data
+sta,Humber College Station,Line 6,-79.60153,43.72990,TTC schedule data
+sta,Ionview Station,Line 5,-79.27209,43.73131,TTC schedule data
+sta,Islington Station,Line 2,-79.52414,43.64540,TTC schedule data
+sta,Jane Station,Line 2,-79.48374,43.64995,TTC schedule data
+sta,Jane and Finch Station,Line 6,-79.51771,43.75725,TTC schedule data
+sta,Keele Station,Line 2,-79.45954,43.65550,TTC schedule data
+sta,Keelesdale Station,Line 5,-79.47468,43.69051,TTC schedule data
+sta,Kennedy Station,Line 2 and 5,-79.26437,43.73255,TTC schedule data
+sta,King Station,Line 1,-79.37789,43.64905,TTC schedule data
+sta,Kipling Station,Line 2,-79.53579,43.63752,TTC schedule data
+sta,Laird Station,Line 5,-79.36503,43.71327,TTC schedule data
+sta,Lansdowne Station,Line 2,-79.44247,43.65928,TTC schedule data
+sta,Lawrence Station,Line 1,-79.40239,43.72595,TTC schedule data
+sta,Lawrence West Station,Line 1,-79.44391,43.71527,TTC schedule data
+sta,Leaside Station,Line 5,-79.37669,43.71088,TTC schedule data
+sta,Leslie Station,Line 4,-79.36589,43.77130,TTC schedule data
+sta,Main Street Station,Line 2,-79.30154,43.68910,TTC schedule data
+sta,Martin Grove Station,Line 6,-79.59192,43.73674,TTC schedule data
+sta,Milvan Rumike Station,Line 6,-79.55231,43.74997,TTC schedule data
+sta,Mount Dennis Station,Line 5,-79.48579,43.68803,TTC schedule data
+sta,Mount Olive Station,Line 6,-79.58178,43.74330,TTC schedule data
+sta,Mount Pleasant Station,Line 5,-79.39044,43.70858,TTC schedule data
+sta,Museum Station,Line 1,-79.39319,43.66660,TTC schedule data
+sta,Norfinch Oakdale Station,Line 6,-79.52425,43.75594,TTC schedule data
+sta,North York Centre Station,Line 1,-79.41254,43.76795,TTC schedule data
+sta,O'Connor Station,Line 5,-79.30178,43.72483,TTC schedule data
+sta,Oakwood Station,Line 5,-79.44296,43.69749,TTC schedule data
+sta,Old Mill Station,Line 2,-79.49414,43.64975,TTC schedule data
+sta,Osgoode Station,Line 1,-79.38669,43.65110,TTC schedule data
+sta,Ossington Station,Line 2,-79.42699,43.66220,TTC schedule data
+sta,Pape Station,Line 2,-79.34494,43.67980,TTC schedule data
+sta,Pearldale Station,Line 6,-79.56250,43.74774,TTC schedule data
+sta,Pharmacy Station,Line 5,-79.29674,43.72584,TTC schedule data
+sta,Pioneer Village Station,Line 1,-79.50935,43.77675,TTC schedule data
+sta,Queen Station,Line 1,-79.37939,43.65275,TTC schedule data
+sta,Queen's Park Station,Line 1,-79.39049,43.65990,TTC schedule data
+sta,Rosedale Station,Line 1,-79.38834,43.67665,TTC schedule data
+sta,Rowntree Mills Station,Line 6,-79.56858,43.74631,TTC schedule data
+sta,Royal York Station,Line 2,-79.50959,43.64845,TTC schedule data
+sta,Runnymede Station,Line 2,-79.47584,43.65190,TTC schedule data
+sta,Sentinel Station,Line 6,-79.50004,43.76108,TTC schedule data
+sta,Sheppard West Station,Line 1,-79.46239,43.74968,TTC schedule data
+sta,Sheppard-Yonge Station,Line 1 and 4,-79.41052,43.76128,TTC schedule data
+sta,Sherbourne Station,Line 2,-79.37617,43.67214,TTC schedule data
+sta,Signet Arrow Station,Line 6,-79.53623,43.75329,TTC schedule data
+sta,Sloane Station,Line 5,-79.31311,43.72600,TTC schedule data
+sta,Spadina Station,Line 1 and 2,-79.40489,43.66837,TTC schedule data
+sta,St Andrew Station,Line 1,-79.38479,43.64765,TTC schedule data
+sta,St Clair Station,Line 1,-79.39329,43.68805,TTC schedule data
+sta,St Clair West Station,Line 1,-79.41564,43.68455,TTC schedule data
+sta,St George Station,Line 1 and 2,-79.39881,43.66840,TTC schedule data
+sta,St Patrick Station,Line 1,-79.38819,43.65465,TTC schedule data
+sta,Stevenson Station,Line 6,-79.58695,43.74322,TTC schedule data
+sta,Summerhill Station,Line 1,-79.39099,43.68270,TTC schedule data
+sta,Sunnybrook Park Station,Line 5,-79.34913,43.71731,TTC schedule data
+sta,TMU Station,Line 1,-79.38099,43.65655,TTC schedule data
+sta,Tobermory Station,Line 6,-79.50792,43.75933,TTC schedule data
+sta,Union Station,Line 1,-79.38059,43.64570,TTC schedule data
+sta,Victoria Park Station,Line 2,-79.28869,43.69490,TTC schedule data
+sta,Warden Station,Line 2,-79.27893,43.71155,TTC schedule data
+sta,Wellesley Station,Line 1,-79.38364,43.66555,TTC schedule data
+sta,Westmore Station,Line 6,-79.60071,43.73475,TTC schedule data
+sta,Wilson Station,Line 1,-79.45004,43.73445,TTC schedule data
+sta,Woodbine Station,Line 2,-79.31314,43.68650,TTC schedule data
+sta,Wynford Station,Line 5,-79.32666,43.72408,TTC schedule data
+sta,Yonge Station,Line 2,-79.38637,43.67102,TTC schedule data
+sta,York Mills Station,Line 1,-79.40609,43.74385,TTC schedule data
+sta,York University Station,Line 1,-79.49989,43.77410,TTC schedule data
+sta,Yorkdale Station,Line 1,-79.44749,43.72460,TTC schedule data
+ttcy,Arrow Road bus garage,700 Arrow Rd,-79.53298,43.74593,Transit Toronto and Wikipedia
+ttcy,Birchmount bus garage,400 Danforth Rd,-79.26992,43.70598,Transit Toronto and Wikipedia
+ttcy,Davisville Subway Yard,1900 Yonge St,-79.39800,43.69860,Transit Toronto and Wikipedia
+ttcy,"Eglinton Maintenance and Storage Facility, Line 5",Industry St,-79.48778,43.69028,Transit Toronto and Wikipedia
+ttcy,Eglinton bus garage,38 Comstock Rd,-79.29026,43.72103,Transit Toronto and Wikipedia
+ttcy,Greenwood Subway Yard,400 Greenwood Ave,-79.33068,43.67610,Transit Toronto and Wikipedia
+ttcy,Hillcrest Complex,1138 Bathurst St,-79.41576,43.67590,Transit Toronto and Wikipedia
+ttcy,Lakeshore Wheel-Trans garage,580 Commissioners St,-79.33055,43.65634,Transit Toronto and Wikipedia
+ttcy,Leslie Barns streetcar yard,1165 Lake Shore Blvd E,-79.32479,43.65867,Transit Toronto and Wikipedia
+ttcy,Malvern bus garage,5050 Sheppard Ave E,-79.24370,43.79479,Transit Toronto and Wikipedia
+ttcy,McNicoll bus garage,225 Milliken Blvd,-79.29889,43.81474,Transit Toronto and Wikipedia
+ttcy,Mount Dennis bus garage,121 Industry St,-79.49359,43.69342,Transit Toronto and Wikipedia
+ttcy,Queensway bus garage,400 Evans Ave,-79.52560,43.61640,Transit Toronto and Wikipedia
+ttcy,Roncesvalles Carhouse,20 The Queensway,-79.44803,43.63943,Transit Toronto and Wikipedia
+ttcy,Russell Carhouse,1433 Queen St E,-79.32242,43.66482,Transit Toronto and Wikipedia
+ttcy,Wilson bus garage and subway yard,160 Transit Rd,-79.45353,43.73639,Transit Toronto and Wikipedia
+ven,Art Gallery of Ontario,317 Dundas St W,-79.39257,43.65351,Toronto address points
+ven,BMO Field,170 Princes' Blvd,-79.41855,43.63322,Toronto address points
+ven,CN Tower,290 Bremner Blvd,-79.38706,43.64257,Toronto address points
+ven,Casa Loma,1 Austin Terr,-79.40941,43.67811,Toronto address points
+ven,Coca-Cola Coliseum,45 Manitoba Dr,-79.41490,43.63590,Toronto address points
+ven,Enercare Centre,100 Princes' Blvd,-79.41255,43.63453,Toronto address points
+ven,Massey Hall,178 Victoria St,-79.37898,43.65411,Toronto address points
+ven,Meridian Hall,1 Front St E,-79.37605,43.64658,Toronto address points
+ven,"Metro Toronto Convention Centre, North",255 Front St W,-79.38672,43.64405,Toronto address points
+ven,"Metro Toronto Convention Centre, South",222 Bremner Blvd,-79.38493,43.64276,Toronto address points
+ven,RBC Amphitheatre,909 Lake Shore Blvd W,-79.41510,43.62930,Toronto address points
+ven,Rogers Centre,1 Blue Jays Way,-79.38930,43.64150,Toronto address points
+ven,Roy Thomson Hall,60 Simcoe St,-79.38640,43.64660,Toronto address points
+ven,Royal Ontario Museum,100 Queen's Park,-79.39480,43.66770,Toronto address points
+ven,Scotiabank Arena,40 Bay St,-79.37900,43.64344,Toronto address points
+ven,Sobeys Stadium,1 Shoreham Dr,-79.51200,43.77170,Toronto address points
+ven,St. Lawrence Market,93 Front St E,-79.37160,43.64870,Toronto address points
+ven,Toronto City Hall and Nathan Phillips Square,100 Queen St W,-79.38395,43.65343,Toronto address points
+ven,Toronto Congress Centre,650 Dixon Rd,-79.57817,43.69090,Toronto address points
+ven,Toronto Pan Am Sports Centre,875 Morningside Ave,-79.19319,43.78944,Toronto address points
+ven,Toronto Zoo,2000 Meadowvale Rd,-79.17834,43.82387,Toronto address points
+ven,Woodbine Racetrack,555 Rexdale Blvd,-79.60400,43.71500,Toronto address points
+waste,Bermondsey Transfer Station and Drop-Off Depot,188 Bermondsey Rd,-79.31982,43.72114,toronto.ca/drop-off-depots
+waste,Commissioners Transfer Station and Drop-Off Depot,400 Commissioners St,-79.33930,43.65197,toronto.ca/drop-off-depots
+waste,Disco Transfer Station and Drop-Off Depot,120 Disco Rd,-79.60249,43.70064,toronto.ca/drop-off-depots
+waste,Dufferin Transfer Station and Drop-Off Depot,35 Vanley Cres,-79.47074,43.76172,toronto.ca/drop-off-depots
+waste,Ingram Transfer Station and Drop-Off Depot,50 Ingram Dr,-79.47139,43.70137,toronto.ca/drop-off-depots
+waste,Scarborough Transfer Station and Drop-Off Depot,1 Transfer Pl,-79.24261,43.79651,toronto.ca/drop-off-depots
+waste,Victoria Park Transfer Station and Drop-Off Depot,3350 Victoria Park Ave,-79.33729,43.80316,toronto.ca/drop-off-depots
+yard,Alness Yard,21 Alness St,-79.47151,43.77041,Toronto address points
+yard,Bentworth Yard,140 Bentworth Ave,-79.46506,43.72073,Toronto address points
+yard,Bering Yard,320 Bering Ave,-79.52813,43.63811,Toronto address points
+yard,Bermondsey Yard,25 Old Eglinton Ave,-79.31804,43.72327,Toronto address points
+yard,Birchmount Yard,101 Ridgetop Rd,-79.29246,43.77004,Toronto address points
+yard,Booth Yard,50 Booth Ave,-79.34242,43.65602,Toronto address points
+yard,Brimley Yard,451 Brimley Rd,-79.24540,43.73159,Toronto address points
+yard,Central Services Park Yard,329 Chaplin Cres,-79.41944,43.70336,Toronto address points
+yard,Disco Yard,150 Disco Rd,-79.60701,43.70123,Toronto address points
+yard,Ellesmere Yard,2000 Midland Ave,-79.27200,43.76908,Toronto address points
+yard,Emery Parks Yard,27 Toryork Dr,-79.54587,43.75359,Toronto address points
+yard,Exhibition Place Parks Yard,275 Manitoba Dr,-79.42136,43.63383,Toronto address points
+yard,Kipling Yard,441 Kipling Ave,-79.52051,43.60902,Toronto address points
+yard,Morningside Service Yard,360 Morningside Ave,-79.19158,43.77777,Toronto address points
+yard,Morningside Yard,891 Morningside Ave,-79.19529,43.79280,Toronto address points
+yard,Nashdene Yard,70 Nashdene Rd,-79.25702,43.81839,Toronto address points
+yard,Northline Parks Yard,30 Northline Rd,-79.31754,43.71253,Toronto address points
+yard,Oriole Yard,247 Esther Shiner Blvd,-79.36507,43.76836,Toronto address points
+yard,Parks Maintenance Yard,150 The Bridle Path,-79.36063,43.73202,Toronto address points
+yard,Pharmacy Yard,125 Pharmacy Ave,-79.28482,43.69807,Toronto address points
+yard,Rockcliffe Yard,301 Rockcliffe Blvd,-79.48593,43.67500,Toronto address points

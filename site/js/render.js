@@ -1,9 +1,11 @@
 /* Draws the map: the same code paints the screen and the exported poster. */
 import { P, unP, lift, metres, trace, pieces, unpack, flat, WORLD } from './projection.js';
-import { STYLES, HIGHWAYS, PLACES, font, titleFont } from './styles.js';
+import { STYLES, HIGHWAYS, PLACES, KIND, font, titleFont } from './styles.js';
 import { icon, marker, tree } from './icons.js';
+import { shapeArea } from './area.js';
+import { under, over as planOver } from './plan.js';
 
-export const S = { m: STYLES.story, on: {}, D: null, sel: null, hover: null, mine: [], redraw: () => {} };
+export const S = { m: STYLES.story, on: {}, D: null, sel: null, hover: null, mine: [], area: null, plan: null, draft: null, redraw: () => {} };
 const FO = .76, CELL = 400, Q = 20;                      // street files were cut on the 0.76 sheet
 const img = s => { const i = new Image(); i.onload = () => S.redraw(); i.src = s; return i; }, ok = i => i && i.complete && i.naturalWidth;
 const pics = {}, pic = s => pics[s] ??= img(s);
@@ -17,7 +19,7 @@ export function prepare() {
   for (const p of D.p) [p.sx, p.sy] = P(m, p.x, p.y);
   for (const t of D.t) t.path = trace(m, [t.p.flat()], 1, 0);
   D.city = trace(m, D.cityr, 4, 1); D.land = new Path2D; for (const r of D.landr) { r.forEach((v, i) => i % 2 || (i ? D.land.lineTo(v / 4, r[i + 1] / 4 * m.F) : D.land.moveTo(v / 4, r[i + 1] / 4 * m.F))); D.land.closePath(); }
-  for (const l of S.mine) shape(l);
+  for (const l of S.mine) shape(l); if (S.area) shapeArea(S.area);
   for (const c in cells) delete cells[c]; squares.clear(); labels.key = '';
   // which ward is where, on a coarse grid, for placing names
   const c = document.createElement('canvas'); c.width = WORLD.w / 10; c.height = Math.ceil(WORLD.h * m.F / 10); const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false; g.scale(.1, .1);
@@ -164,8 +166,8 @@ function street(g, v) {
   g.restore(); utilities(g, v); g.save();
   if (!S.on.bld) { g.restore(); return V; }
   if (v.hi) {   // posters: block by block, because one enormous shadow shape takes minutes
-    const L = v.k * v.q, sp = 1024 / L, t = document.createElement('canvas'); t.width = t.height = 1024; const h = t.getContext('2d');
-    for (let x = v.x0; x < v.x1; x += sp) for (let y = v.y0; y < v.y1; y += sp) { h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, 1024, 1024); h.setTransform(L, 0, 0, L, -x * L, -y * L); if (!town(h, L, x, y, x + sp, y + sp)) v.waiting = 1; g.drawImage(t, x, y, sp, sp); }
+    const L = v.k * v.q, n = Math.min(1024, Math.ceil(200 * L)), sp = n / L, t = document.createElement('canvas'); t.width = t.height = n; const h = t.getContext('2d');
+    for (let x = v.x0; x < v.x1; x += sp) for (let y = v.y0; y < v.y1; y += sp) { h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, n, n); h.setTransform(L, 0, 0, L, -x * L, -y * L); if (!town(h, L, x, y, x + sp, y + sp)) v.waiting = 1; g.drawImage(t, x, y, sp, sp); }
   } else townSquares(g, v);
   g.restore(); return V;
 }
@@ -194,17 +196,19 @@ function utilities(g, v) {
 }
 function lines(g, v) {
   const { D, m, on, sel, hover } = S, u = 1 / v.k, st = (p, c, w, d) => { g.strokeStyle = c; g.lineWidth = w * u; g.setLineDash((d || []).map(x => x * u)); g.stroke(p); };
-  const ar = !v.hi && sel && (sel.sbb ? sel : sel.k == 'fire' && D.run[sel.s]);
-  if (ar && ar.path) { const p = new Path2D; p.rect(v.x0 - 50, v.y0 - 50, v.x1 - v.x0 + 100, v.y1 - v.y0 + 100); p.addPath(ar.path); g.fillStyle = 'rgba(24,34,40,.34)'; g.fill(p, 'evenodd'); }
+  const ar = v.area || (!v.hi && (sel && (sel.sbb ? sel : sel.k == 'fire' && D.run[sel.s]) || S.area)); if (v.area) shapeArea(ar);
+  under(g, v);
+  if (ar && ar.path) { const p = new Path2D; p.rect(v.x0 - 50, v.y0 - 50, v.x1 - v.x0 + 100, v.y1 - v.y0 + 100); p.addPath(ar.path); v.shade = p; if (v.area ? v.outside == 'fade' : ar != S.area) { g.fillStyle = v.area ? 'rgba(255,255,255,.66)' : 'rgba(24,34,40,.34)'; g.fill(p, 'evenodd'); } }
   if (!v.hi && hover && hover.path && hover.sbb && hover != sel && v.k < m.detail) { g.fillStyle = 'rgba(255,255,255,.25)'; g.fill(hover.path); }
   if (on.n) for (const n of D.n) st(n.path, ...m.hood);
   if (on.runs) { for (const i in D.run) if (D.run[i].path) st(D.run[i].path, m.run[3], m.run[1] + 1.6); for (const i in D.run) if (D.run[i].path) st(D.run[i].path, m.run[0], m.run[1]); }
   if (on.w) { st(D.wardLines, m.ward[2], m.ward[3]); st(D.wardLines, m.ward[0], m.ward[1]); }
   if (v.k < m.detail) { const w = Math.max(v.k < .1 ? 1.4 : 2.2, 2.6 * v.k); st(D.hwLines, on.w ? m.ward[0] : m.hw[1], w + 2.2); st(D.hwLines, m.hw[0], w); }   // highways stay in view where a ward follows one
   if (on.t) for (const [wd, c] of [[7, '#fff'], [4.4, 0]]) for (const t of D.t) st(t.path, c || t.c, wd);
-  if (ar && ar.path) { st(ar.path, '#fff', 7); st(ar.path, sel.k ? m.fire : m.accent, 3.6); }
+  if (ar && ar.path) { st(ar.path, '#fff', 7); st(ar.path, ar.run || sel && sel.k == 'fire' && !v.area && ar != S.area ? m.fire : m.accent, 3.6); }
   for (const l of S.mine) if (l.on) for (const f of l.f) if (f.path) { if (f.area) { g.fillStyle = l.color + '38'; g.fill(f.path); } st(f.path, '#fff', 4.4); st(f.path, l.color, f == sel ? 4 : 2.2); }
   g.setLineDash([]);
+  if (v.area && v.outside == 'hide') { g.fillStyle = m.paper; g.fill(v.shade, 'evenodd'); st(ar.path, m.ink, 2.6); }
 }
 
 /* ---- names and symbols, placed in screen pixels so they never overlap */
@@ -215,13 +219,14 @@ const wrap = n => { n = n.replace(/-/g, '–'); if (n.includes('–')) { const a
 /* text sizes grow a little as you zoom in; v.big is for posters */
 const size = v => { const z = Math.min(1, Math.max(0, Math.log2(v.k / .1) / 4)); return { num: (v.big ? 14.6 : 14 + 6 * z) * (v.k < .085 ? .82 : 1), sym: (v.big ? .36 : .34 + .26 * z), ward: (v.big ? 13.6 : 11.8 + 6 * z) * (v.k < .085 ? .85 : 1) }; };
 function place(g, v) {
-  const { D, m, on } = S, k = v.k, z = size(v), key = [m.id, k.toFixed(4), v.big, on.fire, on.dc, on.fp, on.co, on.pe, on.tr, on.w, on.hwl, S.mine.filter(l => l.on).length, k > .33 && !v.hi ? Math.round(v.tx / 160) + ':' + Math.round(v.ty / 160) + v.w : ''].join('|');
+  const { D, m, on } = S, k = v.k, z = size(v), key = [m.id, k.toFixed(4), v.big, on.fire, on.dc, on.fp, on.co, on.pe, on.tr, on.w, on.hwl, Object.keys(KIND).filter(q => on[q]).join(''), S.mine.filter(l => l.on).length, k > .33 && !v.hi ? Math.round(v.tx / 160) + ':' + Math.round(v.ty / 160) + v.w : ''].join('|');
   if (labels.key == key || v.moving && labels.key) return; labels.key = key;
   const box = [], tw = (t, f) => { g.font = f; return g.measureText(t).width; }, F1 = font(m, z.num, 1), F2 = m.id == 'story' ? titleFont(m, z.ward * 1.06) : font(m, z.ward, 1), nh = z.num * m.scale, sy = 26 * z.sym;
   const T = D.p.filter(p => p.k == 'fire' && (p.s ? visible(p) : S.on.tr)).map(p => ({ p, ax: p.sx * k, ay: p.sy * k, w: Math.max(tw(p.s ? '444' : 'OTC', F1), sy) + 3, h: sy + nh * .92, r: k > .24 || v.hi ? roles(p) : [] })); for (const t of T) { t.x = t.ax; t.y = t.ay; }
   for (let it = 0, mv = 1; it < 200 && mv; it++) { mv = 0; for (let i = 0; i < T.length; i++) for (let j = 0; j < i; j++) { const a = T[i], b = T[j], dx = a.x - b.x, dy = a.y - b.y, ox = (a.w + b.w) / 2 + 1 - Math.abs(dx), oy = (a.h + b.h) / 2 - Math.abs(dy); if (ox > 0 && oy > 0) { mv = 1; if (ox < oy) { const q = ox / 4 * (dx >= 0 ? 1 : -1); a.x += q; b.x -= q; } else { const q = oy / 4 * (dy >= 0 ? 1 : -1); a.y += q; b.y -= q; } } } }
   for (const t of T) box.push([t.x - t.w / 2, t.y - t.h / 2, t.x + t.w / 2 + t.r.length * 30 * z.sym, t.y + t.h / 2]); labels.st = T;
   const over = b => { let s = 0; for (const q of box) { const a = Math.min(b[2], q[2]) - Math.max(b[0], q[0]), c = Math.min(b[3], q[3]) - Math.max(b[1], q[1]); if (a > 0 && c > 0) s += a * c; } return s; };
+  for (const p of D.p) if (on[p.k] && p.k != 'fire' && !(KIND[p.k] && KIND[p.k].busy)) { const e = 15 * Math.max(.34, z.sym * .82); box.push([p.sx * k - e, p.sy * k - e, p.sx * k + e, p.sy * k + e]); }
   labels.wards = [];
   for (const l of S.mine) if (l.on) for (const f of l.f) for (const p of f.pts || []) box.push([p[0] * k - 10, p[1] * k - 10, p[0] * k + 10, p[1] * k + 10]);
   if (on.w) { const vb = v.hi ? null : [-v.tx, -v.ty, v.w - v.tx, v.h - v.ty], lh = z.ward * (m.id == 'story' ? 1.12 : 1.1);
@@ -243,22 +248,27 @@ export function station(g, m, x, y, n, z, hot, F1, nh) {
 }
 function overlay(g, v) {
   const { D, m, on, sel, hover } = S; g.setTransform(v.q, 0, 0, v.q, v.ox * v.q, v.oy * v.q); place(g, v);
-  const { z, F1, F2, nh } = labels, ox = v.tx, oy = v.ty, inn = (x, y, p = 90) => x > -p && x < v.w + p && y > -p && y < v.h + p, r = v.moving ? 1 : 1;
+  const { z, F1, F2, nh } = labels, ox = v.tx, oy = v.ty, cut = v.area && v.outside != 'show' && v.area.path, onSheet = (x, y, p = 90) => x > -p && x < v.w + p && y > -p && y < v.h + p, inn = (x, y, p) => onSheet(x, y, p) && (!cut || on1(cut, (x - ox) / v.k, (y - oy) / v.k));
+  function on1(p, x, y) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const r = g.isPointInPath(p, x, y); g.restore(); return r; }
   const base = labels.key.split('|')[1] / v.k, at = (o, a, b) => v.moving ? [a / base + ox, b / base + oy] : [a + ox, b + oy];
   for (let [t, X, Y, a] of PLACES) { if (v.big && t[0] == 'L') { X = 8480; Y = 5560; a = -.42; }
     if (v.avoid) { const bad = (p, q) => v.avoid.some(r => p > r[0] - 70 && p < r[2] + 70 && q > r[1] - 26 && q < r[3] + 26); if (bad(X * v.k + v.tx, Y * v.k + v.ty)) { if (t[0] != 'L') continue; const w = [[7300, 5950, -.3], [6700, 6500, 0], [8900, 6200, 0], [4300, 6500, 0]].find(c => !bad(c[0] * v.k + v.tx, c[1] * v.k + v.ty)); if (!w) continue; [X, Y, a] = w; } } const x = X * v.k + ox, y = Y * m.F * v.k + oy; if (!inn(x, y, 300)) continue; g.save(); g.translate(x, y); g.rotate(a); const f = Math.max(14, Math.min(40, 150 * v.k)), lake = t[0] == 'L'; text(g, t, 0, 0, titleFont(m, lake ? f * 1.25 : f), lake ? m.lake : m.town, lake ? 0 : m.townHalo, f * .16); g.restore(); }
-  if (v.k >= m.detail && v.cells) names(g, v, inn);
+  const small = Math.max(.34, z.sym * .82);
+  /* places: the many small ones go under the names as dots, the rest on top as symbols */
+  function spots(dots) { for (const p of D.p) { const q = KIND[p.k], dot = q && q.busy && v.k < .34; if (p.k == 'fire' || !on[p.k] || !!dot != !!dots) continue; const x = p.sx * v.k + ox, y = p.sy * v.k + oy; if (!(x > -20 && x < v.w + 20 && y > -20 && y < v.h + 20) || !inn(x, y)) continue; const hot = p == sel || p == hover;
+    if (dot && !hot) { g.beginPath(); g.arc(x, y, v.k < .13 ? 2.5 : 3.6, 0, 7); g.fillStyle = q.c; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = .9; g.stroke(); } else icon(g, m, p.k, x, y, small, hot); } }
+  spots(1); if ((v.k >= m.detail || v.hi && v.k > .9) && v.cells) names(g, v, inn);
   if (on.w) for (const l of labels.wards) { const [x, y] = at(0, l.x, l.y); if (!inn(x, y, 150)) continue; const t = '' + l.w.i, zw = z.ward * l.e, top = y - l.H / 2 + l.lh * .46, f = font(m, zw * .72, 1); g.font = f; const w = Math.max(zw * 1.15, g.measureText(t).width + zw * .62), h = zw * .98, F = m.id == 'story' ? titleFont(m, zw * 1.06) : font(m, zw, 1);
     g.beginPath(); g.roundRect(x - w / 2, top - h / 2, w, h, m.id == 'modern' ? 3 : h / 2); g.strokeStyle = m.halo; g.lineWidth = 3; g.stroke(); g.fillStyle = m.ward[0]; g.fill(); text(g, t, x, top + h * .05, f, '#fff');
     l.L.forEach((s, i) => text(g, s, x, y - l.H / 2 + l.lh * (1.5 + i), F, m.wardName, m.halo, z.ward * .32)); }
   for (const s of labels.shields) { const [x, y] = at(0, s.x, s.y); if (!inn(x, y)) continue; g.beginPath(); g.roundRect(x - s.W / 2, y - s.H / 2, s.W, s.H, m.id == 'modern' ? 2 : s.H * .32); g.fillStyle = m.hw[0]; g.strokeStyle = m.hw[1]; g.lineWidth = 1.2; g.fill(); g.stroke(); text(g, s.t, x, y + s.H * .04, s.f, m.hw[2]); }
   if (on.t) for (const t of D.t) for (const q of [t.p[0], t.p[t.p.length - 1]]) { const e = P(m, ...q), x = e[0] * v.k + ox, y = e[1] * v.k + oy; if (!inn(x, y)) continue; g.beginPath(); g.arc(x, y, 8.5, 0, 7); g.fillStyle = t.c; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.stroke(); text(g, t.s, x, y + .5, font(m, 11, 1), t.s == '1' ? '#222' : '#fff'); }
-  const small = Math.max(.34, z.sym * .82);
-  for (const p of D.p) if (p.k != 'fire' && on[p.k]) { const x = p.sx * v.k + ox, y = p.sy * v.k + oy; if (inn(x, y)) icon(g, m, p.k, x, y, small, p == sel || p == hover); }
+  spots(0);
   own(g, v, inn, small);
   for (const t of labels.st) { const [x, y] = at(0, t.x, t.y); if (!inn(x, y)) continue; const hot = t.p == sel || t.p == hover, d = Math.hypot(t.x - t.ax, t.y - t.ay);
     if (d > 9) { const [a, b] = at(0, t.ax, t.ay); g.beginPath(); g.moveTo(a, b); g.lineTo(x, y); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke(); g.strokeStyle = m.fire; g.lineWidth = 1.3; g.stroke(); g.beginPath(); g.arc(a, b, 2.6, 0, 7); g.fillStyle = m.fire; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1; g.stroke(); } }
   for (const t of labels.st) { const [x, y] = at(0, t.x, t.y); if (!inn(x, y)) continue; const hot = t.p == sel || t.p == hover; if (on.fire || !t.p.s) station(g, m, x, y, t.p.s ? '' + t.p.s : 'OTC', z, hot, F1, nh); t.r.forEach((q, i) => icon(g, m, q, x + (on.fire ? t.w / 2 + (15 + i * 29) * z.sym * .9 : i * 30 * z.sym), y - nh * .4, z.sym * .82, hot && !on.fire)); }
+  planOver(g, v, v.outside == 'hide' ? inn : onSheet);
 }
 function own(g, v, inn, s) {
   const { m, sel } = S, hits = [];
@@ -271,7 +281,7 @@ function names(g, v, inn) {
 }
 
 /* wait for every picture and street square a view needs, without drawing it again and again */
-const box = v => { v.x0 = -v.tx / v.k; v.y0 = -v.ty / v.k; v.x1 = v.x0 + v.w / v.k; v.y1 = v.y0 + v.h / v.k; }, close = v => v.k >= S.m.detail || v.hi && v.k * v.q > 2.9;
+const box = v => { v.x0 = -v.tx / v.k; v.y0 = -v.ty / v.k; v.x1 = v.x0 + v.w / v.k; v.y1 = v.y0 + v.h / v.k; }, close = v => v.k >= S.m.detail || v.hi && (v.k * v.q > 2.9 || v.k > .5);
 export async function ready(v, progress = () => {}) {
   prepare(); box(v); const m = S.m, blank = new Proxy({}, { get: () => () => {}, set: () => true }), cy = y => y / m.F * FO / CELL, t0 = Date.now();
   while (Date.now() - t0 < 120000) {
@@ -290,7 +300,7 @@ export function render(g, v) {
   const near = close(v); v.cells = null;
   if (m.id == 'modern') modern(g, v); else pictures(g, v);
   if (near) v.cells = street(g, v); else utilities(g, v);
-  if (S.on.bld && v.k < m.detail && m.id != 'depth' && !near) towers(g, v);
+  if (S.on.bld && m.id != 'depth' && !near) towers(g, v);
   if (m.id == 'depth' && S.on.bld) tower(g);
   lines(g, v); overlay(g, v);
 }

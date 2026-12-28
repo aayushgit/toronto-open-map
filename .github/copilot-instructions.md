@@ -8,10 +8,13 @@ A map of Toronto in three styles, built only from open data. A static page on Gi
   - `js/projection.js`: `flat(lon, lat)` gives flat x, y in 6 m units. `P(style, x, y)` gives the position on that style's sheet, including raised ground.
   - `js/render.js`: `render(ctx, view)` draws everything, for the screen and for posters. `labels` holds where names and numbers ended up.
   - `js/export.js`: poster layout, the ward table (`COLS` lists its columns, and each one has a tick box named `wt` in `index.html`), legend, scale bar, north arrow, PDF and PNG.
+  - `js/area.js`: areas (wards, run areas, drawn shapes, circles) and what is inside them. `js/tables.js`: every list, for the window, CSV and posters. `js/plan.js`: incident plan, IMS symbols, zones. Plans stay in the browser and `clean()` checks every plan that is opened.
   - `js/import.js`: shapefile, GeoJSON and CSV reading, and coordinate systems.
   - `js/app.js`: loading, moving, clicking, search, cards, layers.
 - `site/live.json`: councillors, stations, run areas. Written only by `scripts/update_data.py`. Overrides `data.json`.
 - `site/data.json`, `site/roads.json`, `site/t/`, `site/height.png`, `site/*.webp`: generated snapshot. Do not edit. `map-*` is Storybook, `depth-*` is Depth Perception; Modern is drawn from `roads.json`.
+- `site/places.json`: places by kind (`KIND` in `styles.js`). Written by `scripts/update_places.py` from Toronto Open Data and `data/places.csv`. `site/people.json`: 2021 Census people by small area.
+- `data/stations.csv`: apparatus and district for each station. Unofficial.
 - `site/population.json`: census counts by ward (from `data/ward_population.csv`) and the yearly city estimate. Written only by `scripts/update_population.py`. Overrides `data.json`.
 - `scripts/check_sources.py`: weekly look for new releases of data that needs a person. Opens a GitHub issue.
 - `site/config.json`: page settings. `dutyApi` stays null here.

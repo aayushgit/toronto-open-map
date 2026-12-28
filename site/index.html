@@ -12,8 +12,25 @@
 <ul id="res"></ul>
 <div id="styles" role="radiogroup" aria-label="Map style"><label><input type="radio" name="st" value="story"><span>Storybook</span></label><label><input type="radio" name="st" value="depth"><span>Depth Perception</span></label><label><input type="radio" name="st" value="modern"><span>Modern</span></label></div>
 <button id="go" class="btn main">Export a poster</button>
+<div id="acts" class="pair"><button id="lsb" class="btn">Lists</button><button id="dab" class="btn">Pick an area</button></div>
+<div id="ar" hidden><b id="arn"></b><span><button class="plain" data-do="export">Export</button><button class="plain" data-do="inside">What is inside</button><button class="plain" data-do="clear">Clear</button></span></div>
 <div id="layers">
 <details id="gduty" open hidden><summary>On duty now</summary><ul id="dl"></ul></details>
+<details id="gplan"><summary>Incident plan</summary><div id="plan">
+<label>Incident name<input type="text" data-p="name" maxlength="80"></label>
+<label>Operational period<input type="text" data-p="op" maxlength="80" placeholder="Jan 5, 08:00 to 20:00"></label>
+<label>Prepared by<input type="text" data-p="by" maxlength="60"></label>
+<button class="btn main" data-set="at">Place the incident on the map</button>
+<fieldset><legend>Zones around it, in metres</legend><div class="tri"><label>Hot<input type="number" min="0" max="20000" step="10" data-z="0" inputmode="numeric"></label><label>Warm<input type="number" min="0" max="20000" step="10" data-z="1" inputmode="numeric"></label><label>Cold<input type="number" min="0" max="20000" step="10" data-z="2" inputmode="numeric"></label></div></fieldset>
+<fieldset><legend>Downwind area</legend><div class="pair"><label>Wind from<select data-p="wind"><option value="">Not set</option></select></label><label>Metres<input type="number" min="0" max="20000" step="100" data-p="down" inputmode="numeric"></label></div></fieldset>
+<p class="hint">You choose every distance. Take them from the Emergency Response Guidebook or the incident commander.</p>
+<div class="lab">Add a symbol, then click the map</div><div id="sym"></div>
+<div class="lab">Draw a line or area</div><div id="lin" class="tri"></div>
+<ul id="pl"></ul>
+<button class="btn main" id="pex">Export the incident map</button>
+<div class="pair"><button class="btn" id="pnear">Closest sites</button><button class="btn" id="pin">Inside the zones</button><button class="btn" id="psave">Save to a file</button><label class="btn file">Open a file<input type="file" id="popen" accept=".json"></label></div>
+<button class="plain" id="pclear">Clear the plan</button>
+<p class="hint">The plan stays in this browser. It is not sent anywhere.</p></div></details>
 <details id="gown"><summary>Added layers</summary><div id="own"></div>
 <label id="add">Add a shapefile (zipped), GeoJSON or CSV<input type="file" id="file" accept=".zip,.shp,.dbf,.prj,.cpg,.geojson,.json,.csv" multiple></label>
 <p id="msg" role="status">Files you add stay in this browser.</p></details>
@@ -23,17 +40,27 @@
 <aside id="card" class="sheet" aria-live="polite"><button class="x" id="x" aria-label="Close">×</button><div id="cb"></div></aside>
 <div id="zoom" class="sheet"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Reset the view">Reset</button></div>
 <p id="read" class="sheet"></p>
+<div id="mode" class="sheet" hidden><span id="mot" role="status"></span><label id="mrl">Radius<select id="mr"><option value="100">100 m</option><option value="250">250 m</option><option value="500">500 m</option><option value="800">800 m</option><option value="1000" selected>1 km</option><option value="2000">2 km</option><option value="3000">3 km</option><option value="5000">5 km</option></select></label><span><button class="btn" id="mu">Undo</button><button class="btn main" id="mf">Finish</button><button class="btn" id="mx">Cancel</button></span></div>
 <p id="src">Contains information licensed under the Open Government Licences of <a href="https://open.toronto.ca/open-data-license/">Toronto</a>, <a href="https://www.ontario.ca/page/open-government-licence-ontario">Ontario</a> and <a href="https://open.canada.ca/en/open-government-licence-canada">Canada</a>. Island shoreline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
 <dialog id="ex" aria-labelledby="exh"><button class="x" id="exx" aria-label="Close">×</button><h2 id="exh">Export a poster</h2>
 <div class="two"><div id="pv"></div><div class="opts">
 <label>Title<input type="text" id="et" maxlength="60" value="Toronto"></label>
 <label>Line under the title<input type="text" id="es" maxlength="90" value="Wards and fire stations"></label>
-<label>Map area<select id="ea"><option value="city">The whole city</option><option value="view">What is on my screen now</option></select></label>
+<label>Map area<select id="ea"><option value="city">The whole city</option><option value="view">What is on my screen now</option><option value="sel" disabled>The area I picked</option><option value="plan" disabled>The whole incident plan</option></select></label>
+<label id="eol" hidden>Outside the boundary<select id="eo"><option value="fade">Fade it</option><option value="hide">Leave it blank</option><option value="show">Show it</option></select></label>
 <label>Paper size<select id="ez"><option value="36x24">36 × 24 in, wide</option><option value="24x18">24 × 18 in, wide</option><option value="24x36">24 × 36 in, tall</option><option value="18x24">18 × 24 in, tall</option><option value="17x11">17 × 11 in, wide</option><option value="11x8.5">11 × 8.5 in, wide</option></select></label>
-<fieldset><legend>Show on the poster</legend><label class="l"><input type="checkbox" id="el" checked>Legend</label><label class="l"><input type="checkbox" id="ec" checked>Scale bar</label><label class="l"><input type="checkbox" id="en" checked>North arrow</label></fieldset>
-<fieldset><legend>Table by ward</legend><div class="pair tight"><label class="l"><input type="checkbox" name="wt" value="fire" checked>Fire stations</label><label class="l"><input type="checkbox" name="wt" value="who">Councillors</label><label class="l"><input type="checkbox" name="wt" value="p">Population</label><label class="l"><input type="checkbox" name="wt" value="pd">People per km²</label><label class="l"><input type="checkbox" name="wt" value="bd">Buildings per km²</label><label class="l"><input type="checkbox" name="wt" value="cv">Land built on</label><label class="l"><input type="checkbox" name="wt" value="hi">High-rises</label><label class="l"><input type="checkbox" name="wt" value="a">Area</label></div></fieldset>
+<fieldset><legend>Show on the poster</legend><label class="l"><input type="checkbox" id="el" checked>Legend</label><label class="l"><input type="checkbox" id="ec" checked>Scale bar</label><label class="l"><input type="checkbox" id="en" checked>North arrow</label><label class="l"><input type="checkbox" id="eq">Lettered grid</label><label class="l" id="eil"><input type="checkbox" id="ei">Incident plan</label></fieldset>
+<label>Table<select id="tk"><option value="ward">Wards</option></select></label>
+<fieldset id="wf"><legend>Columns for each ward</legend><div class="pair tight"><label class="l"><input type="checkbox" name="wt" value="fire" checked>Fire stations</label><label class="l"><input type="checkbox" name="wt" value="who">Councillors</label><label class="l"><input type="checkbox" name="wt" value="p">Population</label><label class="l"><input type="checkbox" name="wt" value="pd">People per km²</label><label class="l"><input type="checkbox" name="wt" value="bd">Buildings per km²</label><label class="l"><input type="checkbox" name="wt" value="cv">Land built on</label><label class="l"><input type="checkbox" name="wt" value="hi">High-rises</label><label class="l"><input type="checkbox" name="wt" value="a">Area</label></div></fieldset>
 <div class="pair"><label>File<select id="ef"><option value="pdf">PDF</option><option value="png">PNG image</option></select></label><label>Quality<select id="ed"><option value="300">Print, 300 dpi</option><option value="150">Draft, 150 dpi</option></select></label></div>
 <button id="eg" class="btn main">Export</button><p id="exmsg" role="status">The poster shows the style and layers you have on.</p>
 </div></div></dialog>
+<dialog id="ls" aria-labelledby="lsh"><button class="x" id="lsx" aria-label="Close">×</button><h2 id="lsh">Lists</h2>
+<div class="bar"><label>Show<select id="lk"></select></label><label class="l" id="lal"><input type="checkbox" id="la"><span id="lan"></span></label></div>
+<div id="lt" tabindex="0" aria-live="polite"></div><p id="ln" class="hint"></p>
+<div class="bar"><button class="btn main" id="ld">Download as CSV</button><button class="btn" id="lp">Put on a poster</button><button class="btn" id="lg">Download the boundary</button></div></dialog>
+<dialog id="pa" aria-labelledby="pah"><button class="x" id="pax" aria-label="Close">×</button><h2 id="pah">Pick an area</h2><p>Then export it as a map or list what is inside.</p>
+<label>A ward<select id="paw"><option value="">Choose</option></select></label><label>A neighbourhood<select id="pan"><option value="">Choose</option></select></label><label>A station’s run area<select id="par"><option value="">Choose</option></select></label>
+<div class="pair"><button class="btn" id="pad">Draw my own shape</button><button class="btn" id="pac">Circle around a point</button></div></dialog>
 <script type="module" src="js/app.js"></script>
 </body></html>

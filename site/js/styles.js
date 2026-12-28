@@ -34,13 +34,35 @@ export const STYLES = {
     roads: { hw: ['#e892a2', '#dc6a86'], ma: ['#fcd6a4', '#d09a58'], mi: ['#f7fabf', '#b5b96e'], co: ['#ffffff', '#c4beb6'], lo: ['#ffffff', '#cfc9c0'] }
   }
 };
+/* Kinds of place in places.json: singular, plural, colour, symbol. busy: drawn as dots from far away. */
+export const KIND = {
+  sta: { one: 'Subway or LRT station', many: 'Subway and LRT stations', c: '#1b7f4b', g: 'train' },
+  hub: { one: 'Rail, ferry or air hub', many: 'Rail, ferry and air hubs', c: '#14506e', g: 'anchor' },
+  ttcy: { one: 'TTC yard or garage', many: 'TTC yards and garages', c: '#b3121d', g: 'bus' },
+  waste: { one: 'Waste transfer station', many: 'Waste transfer stations', c: '#6b4a1e', g: 'bin' },
+  yard: { one: 'City works or parks yard', many: 'City works and parks yards', c: '#8a6d00', g: 'wrench' },
+  hosp: { one: 'Hospital', many: 'Hospitals', c: '#0a5bb5', g: 'h' },
+  ltc: { one: 'Long-term care home', many: 'Long-term care homes', c: '#7b3fa0', g: 'bed' },
+  ret: { one: 'Retirement home', many: 'Retirement homes', c: '#a0609f', g: 'bed' },
+  day: { one: 'Child care centre', many: 'Child care centres', c: '#d0590a', g: 'blocks', busy: 1 },
+  sch: { one: 'School, college or university', many: 'Schools, colleges and universities', c: '#96650a', g: 'school', busy: 1 },
+  ven: { one: 'Major venue or landmark', many: 'Major venues and landmarks', c: '#c2185b', g: 'star' },
+  arena: { one: 'Arena or stadium', many: 'Arenas and stadiums', c: '#0b7f93', g: 'bowl' },
+  mall: { one: 'Shopping centre', many: 'Shopping centres', c: '#5a4fcf', g: 'bag' },
+  cc: { one: 'Community or civic centre', many: 'Community and civic centres', c: '#2e7d32', g: 'people' },
+  wor: { one: 'Place of worship', many: 'Places of worship', c: '#6d5b4b', g: 'arch', busy: 1 }
+};
+/* fire unit codes, as the City writes them on its active incidents page */
+export const STATION_TYPES = { P: 'Pumper', R: 'Rescue', A: 'Aerial', T: 'Tower', PL: 'Platform', S: 'Squad', HZ: 'Hazardous materials', HR: 'High rise', LA: 'Air and light', CMD: 'Command vehicle', WT: 'Water tanker', FB: 'Fireboat', DE: 'Decontamination', FP: 'Foam pumper', MP: 'Mini pumper', C: 'Chief' };
 /* what each layer is called, and whether it starts on */
 export const LAYERS = [
   ['Fire department'], ['fire', 'Fire stations', 1], ['runs', 'Station run areas', 0], ['dc', 'District chiefs', 1], ['fp', 'Fire prevention offices', 0], ['co', 'Division command', 0], ['pe', 'Public education office', 0], ['tr', 'Training sites', 0],
   ['Buildings'], ['bld', 'Homes and high-rises', 1],
   ['City'], ['w', 'Wards and councillors', 1], ['n', 'Neighbourhoods', 0], ['t', 'Subway and LRT', 0],
-  ['Critical infrastructure'], ['hwl', 'Highway names', 1], ['rail', 'Rail lines', 1], ['gas', 'Gas and oil pipelines', 1], ['hyd', 'Hydro transmission lines', 1], ['wat', 'Water and wastewater plants', 0],
-  ['Other services'], ['police', 'Police stations', 0], ['ems', 'Paramedic stations', 0], ['lib', 'Libraries', 0]];
+  ['Critical infrastructure'], ['hwl', 'Highway names', 1], ['rail', 'Rail lines', 1], ['gas', 'Gas and oil pipelines', 1], ['hyd', 'Hydro transmission lines', 1], ['wat', 'Water and wastewater plants', 0], ...['waste', 'yard', 'ttcy', 'sta', 'hub'].map(k => [k, KIND[k].many, 0]),
+  ['Police and paramedics'], ['police', 'Police stations', 0], ['ems', 'Paramedic stations', 0],
+  ['Health and care'], ...['hosp', 'ltc', 'ret', 'day'].map(k => [k, KIND[k].many, 0]),
+  ['Gathering places'], ...['ven', 'arena', 'mall', 'cc', 'wor', 'sch'].map(k => [k, KIND[k].many, 0]), ['lib', 'Libraries', 0]];
 export const BUILDINGS = ['House or low-rise home', 'Mid-rise, 12 to 23 m', 'Residential high-rise', 'Other high-rise', 'Shop, school or other'];
 export const HIGHWAYS = [['401', 3, [[-79.527, 43.7135], [-79.35, 43.768], [-79.23, 43.784], [-79.44, 43.7245]]], ['400', 1, [[-79.522, 43.745], [-79.526, 43.755]]], ['404', 1, [[-79.333, 43.79], [-79.334, 43.78]]], ['427', 2, [[-79.558, 43.66], [-79.558, 43.645], [-79.608, 43.735], [-79.603, 43.725]]], ['409', 1, [[-79.585, 43.713], [-79.573, 43.712]]], ['Allen Rd', 1, [[-79.449, 43.735], [-79.447, 43.722], [-79.445, 43.715]]], ['Don Valley Pkwy', 1, [[-79.331, 43.747], [-79.333, 43.738], [-79.331, 43.755], [-79.357, 43.672], [-79.345, 43.695]]], ['Gardiner Expy', 2, [[-79.5, 43.6215], [-79.52, 43.6185], [-79.4, 43.6375], [-79.43, 43.634]]]];
 export const PLACES = [['Mississauga', 1900, 4250, -1.45], ['Vaughan', 4300, 2010, 0], ['Markham', 7300, 2010, 0], ['Pickering', 9760, 3080, 1.05], ['Lake Ontario', 7500, 6330, -.16]];

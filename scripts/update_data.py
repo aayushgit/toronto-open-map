@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "live.json"
 DC_FILE = ROOT / "data" / "district_chiefs.csv"
+UNIT_FILE = ROOT / "data" / "stations.csv"
 BASE = "https://gis.toronto.ca/arcgis/rest/services"
 
 FEEDS = {
@@ -84,7 +85,7 @@ def parse_councillors(features: list[dict]) -> dict:
 AREAS = {"N": "North", "S": "South", "E": "East", "W": "West"}
 
 
-def parse_stations(features: list[dict], chiefs: dict[int, int]) -> list[dict]:
+def parse_stations(features: list[dict], chiefs: dict[int, int], units: dict[int, dict] | None = None) -> list[dict]:
     out = []
     for f in features:
         a, roles = f["attributes"], {}
@@ -105,7 +106,8 @@ def parse_stations(features: list[dict], chiefs: dict[int, int]) -> list[dict]:
                 roles["xt"] = other
         if number in chiefs:
             roles["dc"] = chiefs[number]
-        out.append({"s": number, "a": clean(a["ADDRESS"]), **point(f), "r": roles})
+        extra = {"u": units[number]["units"], "d": units[number]["district"]} if units and number in units else {}
+        out.append({"s": number, "a": clean(a["ADDRESS"]), **point(f), "r": roles, **extra})
     return sorted(out, key=lambda x: x["s"])
 
 
@@ -136,12 +138,18 @@ def read_chiefs() -> dict[int, int]:
         return {int(r["station_no"]): int(r["district_no"]) for r in csv.DictReader(fh)}
 
 
+def read_units() -> dict[int, dict]:
+    """Apparatus and district for each station. The City does not publish these, so they come from data/stations.csv."""
+    with open(UNIT_FILE, newline="", encoding="utf-8-sig") as fh:
+        return {int(r["station_no"]): {"units": r["apparatus"].split(), "district": int(r["district_no"] or 0)} for r in csv.DictReader(fh)}
+
+
 def build(get=fetch) -> dict:
     raw = {name: get(*FEEDS[name]) for name in FEEDS}
     data = {
         "updated": dt.date.today().isoformat(),
         "councillors": parse_councillors(raw["councillors"]),
-        "fire": parse_stations(raw["fire"], read_chiefs()),
+        "fire": parse_stations(raw["fire"], read_chiefs(), read_units()),
         "police": parse_police(raw["police"]),
         "ems": parse_ems(raw["ems"]),
         "runs": parse_runs(raw["runs"]),
