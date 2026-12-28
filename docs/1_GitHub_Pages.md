@@ -19,9 +19,9 @@ The workflows are **Update and publish** and **Check for new releases**, under t
 
 | Data | When it changes | What to do |
 |---|---|---|
-| Population by ward | With each census. First 2026 Census counts are due February 10, 2027 | Type the 25 numbers and the year into `data/ward_population.csv` on GitHub and save. The ward cards, density and poster tables follow |
+| Population by ward | With each census. First 2026 Census counts are due February 10, 2027 | Type the 25 numbers and the year into `data/ward_population.csv` on GitHub and save. The ward cards follow |
 | Population by neighbourhood, building density, buildings, boundaries, painted pictures | When the City publishes a new release | These were built once, in December 2026, and have to be rebuilt |
-| Apparatus, districts and district chief stations | When units move | Edit `data/stations.csv` and `data/district_chiefs.csv`. The starting lists are from fan-run websites, so check them first |
+| Trucks, districts and district chief stations | When units move | Edit `data/stations.csv` and `data/district_chiefs.csv`. The starting lists are from fan-run websites, so check them first |
 | TTC yards, transfer stations, city yards, hubs, venues, arenas, malls | Rarely | Edit `data/places.csv`. Each row needs a kind, name, address, longitude and latitude |
 | Hospitals and long-term care homes | Rarely | They are in `site/places.json`, copied in November 2026. Some names may be out of date |
 

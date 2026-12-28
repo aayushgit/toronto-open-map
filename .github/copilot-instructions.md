@@ -7,13 +7,13 @@ A map of Toronto in three styles, built only from open data. A static page on Gi
   - `js/styles.js`: the three styles (`story`, `depth`, `modern`): colours, fonts, tilt, line styles, layer names, highway signs. Start here for looks.
   - `js/projection.js`: `flat(lon, lat)` gives flat x, y in 6 m units. `P(style, x, y)` gives the position on that style's sheet, including raised ground.
   - `js/render.js`: `render(ctx, view)` draws everything, for the screen and for posters. `labels` holds where names and numbers ended up.
-  - `js/export.js`: poster layout, the ward table (`COLS` lists its columns, and each one has a tick box named `wt` in `index.html`), legend, scale bar, north arrow, PDF and PNG.
-  - `js/area.js`: areas (wards, run areas, drawn shapes, circles) and what is inside them. `js/tables.js`: every list, for the window, CSV and posters. `js/plan.js`: incident plan, IMS symbols, zones. Plans stay in the browser and `clean()` checks every plan that is opened.
+  - `js/export.js`: poster layout, lists beside the legend, legend, scale bar, north arrow, PDF and PNG.
+  - `js/area.js`: areas (wards, run areas, drawn shapes, circles) and what is inside them. `js/tables.js`: the three lists (councillors, trucks at each station, meeting places), for the window, CSV and posters. Keep it to these three.
   - `js/import.js`: shapefile, GeoJSON and CSV reading, and coordinate systems.
   - `js/app.js`: loading, moving, clicking, search, cards, layers.
 - `site/live.json`: councillors, stations, run areas. Written only by `scripts/update_data.py`. Overrides `data.json`.
 - `site/data.json`, `site/roads.json`, `site/t/`, `site/height.png`, `site/*.webp`: generated snapshot. Do not edit. `map-*` is Storybook, `depth-*` is Depth Perception; Modern is drawn from `roads.json`.
-- `site/places.json`: places by kind (`KIND` in `styles.js`). Written by `scripts/update_places.py` from Toronto Open Data and `data/places.csv`. `site/people.json`: 2021 Census people by small area.
+- `site/places.json`: places by kind (`KIND` in `styles.js`). Written by `scripts/update_places.py` from Toronto Open Data and `data/places.csv`.
 - `data/stations.csv`: apparatus and district for each station. Unofficial.
 - `site/population.json`: census counts by ward (from `data/ward_population.csv`) and the yearly city estimate. Written only by `scripts/update_population.py`. Overrides `data.json`.
 - `scripts/check_sources.py`: weekly look for new releases of data that needs a person. Opens a GitHub issue.
@@ -29,6 +29,7 @@ A map of Toronto in three styles, built only from open data. A static page on Gi
 4. Escape every value put into HTML with `esc()`.
 5. The updater keeps the old file when a feed fails or looks short. Do not weaken those checks.
 6. The page must work with no internet access.
+7. Accessibility: every control has a label, targets are at least 24 px (44 px on touch screens), text contrast is at least 4.5 to 1, and both a keyboard and a phone can reach everything. Colours, type sizes and spacing come from the variables at the top of `style.css`.
 
 ## Checks
 - `python -m unittest discover scripts`

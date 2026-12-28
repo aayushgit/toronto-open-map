@@ -15,5 +15,3 @@ arcgis/toronto_buildings.gpkg
 *.pem
 server/
 new_releases.md
-# saved incident plans
-*ncident*plan*.json

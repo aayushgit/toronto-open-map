@@ -1,34 +1,25 @@
-/* Tables for the lists window, the CSV download and posters. Each one is { t: title, h: headings, r: rows, note }. */
+/* The three look-up lists, used beside the map, as CSV and on posters.
+   Each is { t: title, h: headings, r: rows, note, go: what each row points at, kind: type of each row }. */
 import { S } from './render.js';
-import { KIND } from './styles.js';
-import { inside, people, highrises, km2, far, unitType, circle, contains, distance } from './area.js';
+import { KIND, STATION_TYPES } from './styles.js';
+import { inside, trucks, codes, code, contains } from './area.js';
 
-const n0 = v => Math.round(v).toLocaleString('en-CA'), COMMAND = { 1: 'North', 2: 'East', 3: 'South', 4: 'West' };
-const stations = a => inside(a, 'fire').sort((p, q) => p.s - q.s), units = p => p.u || [], ofType = p => units(p).filter(u => !/^C\d/.test(u));
-const COMMUNITY = 'Apparatus and district chief stations are from community lists, not the City. Confirm before use.';
-const office = r => [r.dc !== undefined && `District chief ${r.dc}`, r.co && 'Division command', r.fp !== undefined && 'Fire prevention office', r.pe && 'Public education office', r.tr && 'Training', r.xt].filter(Boolean).join(', ');
-
+/* true when a ward covers part of an area, checked on a grid of points across the area */
+function overlaps(a, w) { const [x0, y0, x1, y1] = a.bb, n = 24; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = x0 + (i + .5) / n * (x1 - x0), y = y0 + (j + .5) / n * (y1 - y0); if (contains(a, x, y) && contains(w, x, y)) return true; } return false; }
+const MEET = ['ven', 'arena', 'mall', 'cc', 'lib', 'wor'], one = k => k == 'lib' ? 'Library' : KIND[k].one;
 export const TABLES = {
-  apparatus: ['Stations by apparatus', a => { const T = {}; for (const p of stations(a)) for (const u of units(p)) (T[unitType(u)] ??= []).push(u);
-    return { h: ['Apparatus', 'Units', 'Where they are'], r: Object.entries(T).sort((x, y) => y[1].length - x[1].length).map(([k, L]) => [k, L.length, L.join(' ')]), note: COMMUNITY + ' The number in each unit is its station.' }; }],
-  stations: ['Every station', a => ({ h: ['Station', 'Address', 'District', 'Apparatus', 'Offices'], r: stations(a).map(p => [p.s, p.a, p.d || 'Not confirmed', units(p).join(' ') || 'Not listed', office(p.r)]), note: COMMUNITY })],
-  chief: ['Stations by district chief', a => { const T = {}; for (const p of stations()) (T[p.d || 'Not confirmed'] ??= []).push(p);
-    return { h: ['District', 'Command', 'Chief at', 'Stations', 'Units'], r: Object.entries(T).filter(([, L]) => !a || L.some(p => contains(a, p.x, p.y))).map(([d, L]) => { const c = L.find(p => p.r.dc !== undefined); return [d, COMMAND[('' + L[0].s)[0]], c ? 'Station ' + c.s : 'Not listed', L.map(p => p.s).join(' '), L.reduce((n, p) => n + ofType(p).length, 0)]; }), note: COMMUNITY + ' District 12 was closed, and where its stations went is not published.' }; }],
-  prevention: ['Fire prevention offices', a => ({ h: ['Office at', 'Address', 'Command', 'Area the City lists', 'Also there'], r: stations(a).filter(p => p.r.fp !== undefined).map(p => ['Station ' + p.s, p.a, COMMAND[('' + p.s)[0]], p.r.fp == 'Office' ? 'Not stated' : p.r.fp, [p.r.dc !== undefined && `District chief ${p.r.dc}`, p.r.co && 'Division command', p.r.xt].filter(Boolean).join(', ')]), note: 'From the City’s fire station layer. It does not say which stations each office covers.' })],
-  places: ['Infrastructure and gathering places', a => ({ h: ['Type', 'Name', 'Address', 'Details'], r: (Object.keys(KIND).some(k => S.on[k]) ? Object.keys(KIND).filter(k => S.on[k]) : Object.keys(KIND)).flatMap(k => inside(a, k).sort((p, q) => p.n < q.n ? -1 : 1).map(p => [KIND[k].one, p.n, p.a, p.q || ''])), note: Object.keys(KIND).some(k => S.on[k]) ? 'Lists the place types that are switched on in the layer list.' : 'Lists every place type. Switch some on in the layer list to see only those.' })],
-  inside: ['What is inside', async a => { if (!a) return { h: [], r: [], note: 'Choose or draw an area first.' }; const f = await people(a), hosp = inside(a, 'hosp'), names = L => L.length && L.length <= 6 ? L.map(p => p.n).join('; ') : '', R = [['Area', km2(a).toFixed(km2(a) < 1 ? 2 : 1) + ' km²', '']];
-    const wd = a.ward && S.D.w[a.ward - 1]; if (wd) { R.push([`People living here, ${S.popYear || 2021}`, n0(wd.p), '']); if (f && f.year == (S.popYear || 2021)) R.push(['Of them, under 18', 'About ' + n0(f.u), '']); }
-    else if (f) R.push([`People living here, ${f.year}`, 'About ' + n0(f.n), f.c < 6 ? 'Rough: very few census areas fall inside' : ''], ['Of them, under 18', 'About ' + n0(f.u), '']);
-    R.push(['High-rises', n0(highrises(a)), '']); const s = stations(a); R.push(['Fire stations', s.length, s.map(p => p.s).join(' ')]); const E = hosp.filter(p => /^Em/.test(p.q)); R.push(['Emergency departments', E.length, names(E)]);
-    for (const [k, t] of [['police', 'Police stations'], ['ems', 'Paramedic stations']]) { const L = inside(a, k); R.push([t, L.length, k == 'police' ? names(L) : '']); }
-    for (const k in KIND) { const L = inside(a, k); if (L.length) R.push([KIND[k].many, L.length, names(L)]); } const l = inside(a, 'lib'), w = inside(a, 'wat'); if (l.length) R.push(['Libraries', l.length, names(l)]); if (w.length) R.push(['Water and wastewater plants', w.length, names(w)]);
-    return { h: ['What', 'How many', 'Names'], r: R, note: 'People are counted at home, from the census. Workdays downtown differ a lot.' }; }],
-  near: ['Closest to the incident', () => { const q = S.plan && S.plan.at; if (!q) return { h: [], r: [], note: 'Place the incident on the map first, under Incident plan.' };
-    const c = { x: q[0], y: q[1] }, out = Math.max(0, ...S.plan.zones), rank = (L, n) => L.map(p => [far(p, c), p]).sort((x, y) => x[0] - y[0]).slice(0, n), clear = L => L.filter(p => far(p, c) * 1000 > out), row = (t, L, f) => L.map(([d, p]) => [t, p.n, f ? f(p) : p.a, d.toFixed(1)]);
-    return { h: ['For', 'Place', 'Details', 'km'], r: [...row('Response', rank(inside(0, 'fire'), 6), p => units(p).join(' ') || p.a), ...row('Emergency department', rank(inside(0, 'hosp').filter(p => /^Em/.test(p.q)), 3)), ...row('Reception centre option', rank(clear([...inside(0, 'cc'), ...inside(0, 'arena')]), 4)), ...row('Rapid transit', rank(inside(0, 'sta'), 2), p => p.a), ...row('TTC garage, for buses', rank(inside(0, 'ttcy').filter(p => /bus|Wheel/.test(p.n)), 1)), ...row('City yard', rank(inside(0, 'yard'), 1))],
-      note: `Straight-line distance, not travel time.${out ? ` Reception centre options are outside the ${distance(out)} zone.` : ''} None of these sites has been asked or booked.` }; }]
+  who: ['Councillors', a => { const L = S.D.w.filter(w => !a || (a.ward ? a.ward == w.i : overlaps(a, w))), c = i => (S.council || {})[i] || {};
+    return { h: ['Ward', 'Name', 'Councillor'], r: L.map(w => [w.i, w.n, c(w.i).name || 'Not listed']), x: { h: ['Phone', 'Email'], r: L.map(w => [c(w.i).phone || '', c(w.i).email || '']) }, go: L, note: 'From the City of Toronto, checked every morning.' }; }],
+  trucks: ['Trucks at each station', (a, big) => { const L = inside(a, 'fire').sort((p, q) => p.s - q.s);
+    return { h: ['Station', 'Trucks'], r: L.map(p => [p.s, (big ? codes : trucks)(p) || 'Not listed']), x: { h: ['Address', 'Unit codes'], r: L.map(p => [p.a, (p.u || []).join(' ')]) }, go: L, key: big ? Object.entries(STATION_TYPES).filter(([c]) => c != 'C' && L.some(p => (p.u || []).some(u => code(u) == c))).map(([c, t]) => `${c} ${t[0].toLowerCase() + t.slice(1)}`).join(', ') : '', note: 'Trucks are from a community list, not the City. Please confirm.' }; }],
+  meet: ['Meeting places', (a, big) => { const of = k => inside(a, k).sort((p, q) => p.n.localeCompare(q.n));
+    /* a poster of the whole city has room for the biggest places only, in one column under a heading for each type */
+    if (big) { const heads = new Set, r = []; for (const k of MEET.slice(0, 3)) { heads.add(r.length); r.push([KIND[k].many]); for (const p of of(k)) r.push([p.n]); } return { h: ['Place'], r, heads, note: 'Community centres, libraries and places of worship are left off for space. Pick an area or download the list to see them.' }; }
+    const L = MEET.flatMap(of);
+    return { h: ['Place', 'Type'], r: L.map(p => [p.n, one(p.k)]), x: { h: ['Address', 'Details'], r: L.map(p => [p.a, p.q || '']) }, go: L, kind: L.map(p => p.k), note: 'From Toronto Open Data and City address points.' }; }]
 };
-export async function build(id, a) { const [t, f] = TABLES[id], q = await f(a); return { ...q, t: a && !['near'].includes(id) ? id == 'inside' ? `Inside ${a.t}` : `${t}, ${a.t}` : t }; }
+/* big: a poster of the whole city, where only the larger places fit */
+export async function build(id, a, big) { const [t, f] = TABLES[id], q = await f(a, big); return { ...q, id, t: a ? `${t}, ${a.t}` : t }; }
 /* Excel runs cells that start with these signs, so they get a leading apostrophe */
 const cell = v => { v = '' + v; if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
-export const csv = q => '\uFEFF' + [q.h, ...q.r].map(r => r.map(cell).join(',')).join('\r\n') + (q.note ? `\r\n\r\n${cell(q.note)}` : '') + '\r\n';
+export const csv = q => '\uFEFF' + [[...q.h, ...q.x.h], ...q.r.map((r, i) => [...r, ...q.x.r[i]])].map(r => r.map(cell).join(',')).join('\r\n') + '\r\n';
