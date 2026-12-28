@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toronto storybook map</title>
+<meta name="claude:search" content="An interactive map of the City of Toronto in three looks: an inked storybook map, a light 3D depth map with raised land and buildings, and a simple modern street map. Shows wards with councillors, numbered fire stations and run areas, highways, rail, hydro and pipelines. Search, click for details, add shapefile, GeoJSON or CSV layers, and export a print-size poster with legend, scale bar and north arrow.">
+<link rel="stylesheet" href="style.css"></head>
+<body data-style="story">
+<canvas id="c" tabindex="0" role="img" aria-label="Map of Toronto. Use the search box to find any neighbourhood, ward or station."></canvas>
+<section id="panel" class="sheet">
+<div id="top"><h1>Toronto</h1><button id="fold" class="plain" aria-expanded="true" aria-controls="layers">Hide</button></div>
+<p id="sub">The city, drawn from its open data</p>
+<input id="q" type="search" placeholder="Find a ward, station or place" autocomplete="off" aria-label="Find a ward, station or place">
+<ul id="res"></ul>
+<div id="styles" role="radiogroup" aria-label="Map style"><label><input type="radio" name="st" value="story"><span>Storybook</span></label><label><input type="radio" name="st" value="depth"><span>Depth Perception</span></label><label><input type="radio" name="st" value="modern"><span>Modern</span></label></div>
+<button id="go" class="btn main">Export a poster</button>
+<div id="layers">
+<details id="gduty" open hidden><summary>On duty now</summary><ul id="dl"></ul></details>
+<details id="gown"><summary>Added layers</summary><div id="own"></div>
+<label id="add">Add a shapefile (zipped), GeoJSON or CSV<input type="file" id="file" accept=".zip,.shp,.dbf,.prj,.cpg,.geojson,.json,.csv" multiple></label>
+<p id="msg" role="status">Files you add stay in this browser.</p></details>
+<div id="rows"></div>
+</div>
+</section>
+<aside id="card" class="sheet" aria-live="polite"><button class="x" id="x" aria-label="Close">×</button><div id="cb"></div></aside>
+<div id="zoom" class="sheet"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Reset the view">Reset</button></div>
+<p id="read" class="sheet"></p>
+<p id="src">Contains information licensed under the Open Government Licences of <a href="https://open.toronto.ca/open-data-license/">Toronto</a>, <a href="https://www.ontario.ca/page/open-government-licence-ontario">Ontario</a> and <a href="https://open.canada.ca/en/open-government-licence-canada">Canada</a>. Island shoreline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+<dialog id="ex" aria-labelledby="exh"><button class="x" id="exx" aria-label="Close">×</button><h2 id="exh">Export a poster</h2>
+<div class="two"><div id="pv"></div><div class="opts">
+<label>Title<input type="text" id="et" maxlength="60" value="Toronto"></label>
+<label>Line under the title<input type="text" id="es" maxlength="90" value="Wards and fire stations"></label>
+<label>Map area<select id="ea"><option value="city">The whole city</option><option value="view">What is on my screen now</option></select></label>
+<label>Paper size<select id="ez"><option value="36x24">36 × 24 in, wide</option><option value="24x18">24 × 18 in, wide</option><option value="24x36">24 × 36 in, tall</option><option value="18x24">18 × 24 in, tall</option><option value="17x11">17 × 11 in, wide</option><option value="11x8.5">11 × 8.5 in, wide</option></select></label>
+<fieldset><legend>Show on the poster</legend><label class="l"><input type="checkbox" id="el" checked>Legend</label><label class="l"><input type="checkbox" id="ec" checked>Scale bar</label><label class="l"><input type="checkbox" id="en" checked>North arrow</label></fieldset>
+<fieldset><legend>Table by ward</legend><div class="pair tight"><label class="l"><input type="checkbox" name="wt" value="fire" checked>Fire stations</label><label class="l"><input type="checkbox" name="wt" value="who">Councillors</label><label class="l"><input type="checkbox" name="wt" value="p">Population</label><label class="l"><input type="checkbox" name="wt" value="pd">People per km²</label><label class="l"><input type="checkbox" name="wt" value="bd">Buildings per km²</label><label class="l"><input type="checkbox" name="wt" value="cv">Land built on</label><label class="l"><input type="checkbox" name="wt" value="hi">High-rises</label><label class="l"><input type="checkbox" name="wt" value="a">Area</label></div></fieldset>
+<div class="pair"><label>File<select id="ef"><option value="pdf">PDF</option><option value="png">PNG image</option></select></label><label>Quality<select id="ed"><option value="300">Print, 300 dpi</option><option value="150">Draft, 150 dpi</option></select></label></div>
+<button id="eg" class="btn main">Export</button><p id="exmsg" role="status">The poster shows the style and layers you have on.</p>
+</div></div></dialog>
+<script type="module" src="js/app.js"></script>
+</body></html>

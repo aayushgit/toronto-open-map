@@ -1,0 +1,17 @@
+.env
+*.db
+*.sde
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+logs/
+*.gdb/
+arcgis/toronto_buildings.gpkg
+# nothing internal belongs in this public repository
+*roster*
+.env*
+*.key
+*.pem
+server/
+new_releases.md

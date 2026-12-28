@@ -1,0 +1,81 @@
+name: Update and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * *"   # every morning, about 5 am in Toronto (4 am in winter)
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # saves refreshed data
+      pages: read
+    outputs:
+      city: ${{ steps.city.outcome }}
+      people: ${{ steps.people.outcome }}
+      pages: ${{ steps.pages.outputs.on }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover scripts
+      - name: Councillors, stations and run areas
+        id: city
+        continue-on-error: true   # keep the last good data and carry on
+        run: python scripts/update_data.py
+      - name: Population
+        id: people
+        continue-on-error: true
+        run: python scripts/update_population.py
+      - name: Save changes
+        env:
+          CITY: ${{ steps.city.outputs.changed }}
+          PEOPLE: ${{ steps.people.outputs.changed }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$CITY" = true ]; then git add site/live.json; fi
+          if [ "$PEOPLE" = true ]; then git add site/population.json; fi
+          if git diff --cached --quiet; then echo "Nothing new."; else git commit -m "Update city data" && git push; fi
+      - name: Is GitHub Pages turned on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if gh api "repos/$GITHUB_REPOSITORY/pages" --silent 2>/dev/null; then echo "on=true" >> "$GITHUB_OUTPUT"; else echo "::notice::GitHub Pages is off, so the map was updated but not published."; fi
+      - if: steps.pages.outputs.on == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: site
+
+  publish:
+    needs: update
+    if: needs.update.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  report:
+    needs: update
+    if: needs.update.outputs.city == 'failure' || needs.update.outputs.people == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Some data could not be refreshed, so the last good copy was kept. City: ${{ needs.update.outputs.city }}. Population: ${{ needs.update.outputs.people }}. See docs/1_GitHub_Pages.md."
+          exit 1
